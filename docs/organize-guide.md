@@ -20,6 +20,30 @@ daily-pilot のフォルダ整理（organize）の詳細手順。
 - 見つかった: 「{パス} を使いますか？」確認 → yes で config 保存
 - 見つからない or 「他を指定」: パス入力を求める → スキャン → 完了後「次回も default に？」確認
 
+### Case 3-B: INBOX が見つからない or 「他を指定」
+
+AI: 「整理したいフォルダのパスを教えてください」
+
+→ ユーザー指定パスでスキャン実行
+
+#### 【必須】完了後の default 化確認
+
+organize 処理が完了したら、AI は **必ず** 以下を提示する:
+
+```
+{指定パス} で整理を完了しました。
+
+次回 organize でもこのフォルダを default にしますか？
+
+1. yes（config.organize_default_folder に保存、次回から確認なしで使う）
+2. no（一時利用、config 変更なし）
+```
+
+- 「1」選択時 → `.daily-pilot-config.md` の `organize_default_folder` を更新
+- 「2」選択時 → 一時利用扱い、config は変更しない
+
+**この確認は必ず出すこと（スキップしない）。B-007 で発見されたバグの修正。**
+
 ### Step 0.5: config 整合性チェック
 - config.organize_default_folder の存在確認
 - 不在の場合は「別フォルダを指定 / INBOX 再探索 / キャンセル」を確認
