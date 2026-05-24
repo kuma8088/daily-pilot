@@ -116,7 +116,7 @@ setup の Q4-Q8 と同じフロー → project.md 作成 → 推奨セクショ�
 **5. archive**
 - フォルダ移動（Projects/X/ → Archive/X/）
 - config 整合性チェック
-- もし default_folder が移動対象だった場合は更新確認
+- もし organize_default_folder が移動対象だった場合は更新確認
 
 ### project.md 仕様
 
@@ -150,7 +150,7 @@ created: 2026-05-24                 # 自動
 ```
 
 ### config 影響時の対応
-- archive 実行時、config.default_folder が移動対象を指していた場合:
+- archive 実行時、config.organize_default_folder が移動対象を指していた場合:
   - A. 移動先に更新
   - B. クリア（次回 organize で再設定）
   - C. このまま（次回 organize 時にエラー）

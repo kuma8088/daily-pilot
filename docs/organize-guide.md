@@ -12,16 +12,16 @@ daily-pilot のフォルダ整理（organize）の詳細手順。
 **Case 1: 引数あり**
 - そのフォルダでスキャン（一時利用、config 変更なし）
 
-**Case 2: 引数なし + config に default_folder あり**
-- config の default_folder でスキャン（確認なし）
+**Case 2: 引数なし + config に organize_default_folder あり**
+- config の organize_default_folder でスキャン（確認なし）
 
-**Case 3: 引数なし + config に default_folder なし（初回）**
+**Case 3: 引数なし + config に organize_default_folder なし（初回）**
 - AI が Vault スキャンで INBOX らしいフォルダ（INBOX / 00_INBOX / inbox 等）を探索
 - 見つかった: 「{パス} を使いますか？」確認 → yes で config 保存
 - 見つからない or 「他を指定」: パス入力を求める → スキャン → 完了後「次回も default に？」確認
 
 ### Step 0.5: config 整合性チェック
-- config.default_folder の存在確認
+- config.organize_default_folder の存在確認
 - 不在の場合は「別フォルダを指定 / INBOX 再探索 / キャンセル」を確認
 
 ### Step 1: スキャン
